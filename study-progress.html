@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>پیشرفت مطالعه من</title>
+  <!-- کتابخانه Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background: #f4f6f9;
+      font-family: 'Tahoma', sans-serif;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+    .chart-container {
+      width: 90%;
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .note {
+      font-size: 14px;
+      color: #7f8c8d;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>پیشرفت هفتگی مطالعه من</h1>
+  <p>هر هفته داده‌های خود را در کد جاوااسکریپت ویرایش کنید</p>
+
+  <div class="chart-container">
+    <canvas id="myChart"></canvas>
+  </div>
+
+  <p class="note">
+    💡 <strong>راهنما:</strong> برای ویرایش داده‌ها، در پایین صفحه کد جاوااسکریپت را پیدا کنید و اعداد داخل <code>data: [...]</code> را تغییر دهید.
+  </p>
+
+  <script>
+    const ctx = document.getElementById('myChart').getContext('2d');
+    const myChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['هفته ۱', 'هفته ۲', 'هفته ۳', 'هفته ۴'],
+        datasets: [
+          {
+            label: 'ساعت مطالعه',
+            data: [22, 28, 26, 30],
+            borderColor: '#4CAF50',
+            backgroundColor: 'rgba(76, 175, 80, 0.1)',
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#4CAF50',
+            pointRadius: 5
+          },
+          {
+            label: 'صفحات تکمیل‌شده',
+            data: [65, 90, 82, 95],
+            borderColor: '#2196F3',
+            backgroundColor: 'rgba(33, 150, 243, 0.1)',
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#2196F3',
+            pointRadius: 5
+          },
+          {
+            label: 'نمره آزمون (%)',
+            data: [78, 84, 81, 88],
+            borderColor: '#FF9800',
+            backgroundColor: 'rgba(255, 152, 0, 0.1)',
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#FF9800',
+            pointRadius: 5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: {
+            display: true,
+            text: 'پیشرفت هفتگی مطالعه',
+            font: { size: 18 }
+          },
+          legend: {
+            position: 'top',
+            labels: { font: { size: 14 } }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'مقدار',
+              font: { size: 14 }
+            }
+          },
+          x: {
+            title: {
+              display: true,
+              text: 'هفته',
+              font: { size: 14 }
+            }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
